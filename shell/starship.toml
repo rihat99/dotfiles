@@ -12,6 +12,8 @@ command_timeout = 2000
 
 [hostname]
 ssh_only = true
+# robotics2-ESC8000-E11 reads robotics2
+trim_at = '-'
 format = '[$hostname]($style) '
 style = 'bold purple'
 

@@ -153,7 +153,8 @@ tmux_conf_theme_status_attr="none"
 %if "#{m:/private/*,#{socket_path}}"
 tmux_conf_theme_terminal_title="#W"
 %else
-tmux_conf_theme_terminal_title="#h: #W"
+# host name up to the first dash: robotics2-ESC8000-E11 reads robotics2
+tmux_conf_theme_terminal_title="#{s/-.*//:host_short}: #W"
 %endif
 
 # window status style
@@ -250,7 +251,7 @@ tmux_conf_theme_status_left=" #S "
 %if "#{m:/private/*,#{socket_path}}"
 tmux_conf_theme_status_right=" #{prefix}#{synchronized} %R "
 %else
-tmux_conf_theme_status_right=" #{prefix}#{synchronized} %R | #{hostname} "
+tmux_conf_theme_status_right=" #{prefix}#{synchronized} %R | #{s/-.*//:host_short} "
 %endif
 
 # status left style
