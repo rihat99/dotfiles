@@ -12,11 +12,9 @@
   <img alt="no Nerd Font" src="https://img.shields.io/badge/Nerd%20Font-not%20needed-8e8e93">
 </p>
 
-```
-myserver ~/project/src myenv 42s ›                           the prompt
-
- main  1 zsh  2 claude  3 train                 18:21  myserver    the tmux bar
-```
+<p align="center">
+  <img alt="The prompt and the tmux status bar" src="docs/preview.png" width="720">
+</p>
 
 ## Quick start
 
