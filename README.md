@@ -1,108 +1,133 @@
-# dotfiles
+<h1 align="center">dotfiles</h1>
 
-My setup, kept in one place and copied to every machine I work on: the Mac, rikhat_ws, robotics1, robotics2, robotics3 and robomed4. The main part is Claude Code: Claude follows the same rules, has the same skills and asks for the same permissions wherever I open it. Two optional parts make the terminal and tmux look and behave the same everywhere.
+<p align="center">
+  One setup for every machine I work on.<br>
+  <b>Claude Code</b> rules and skills &nbsp;·&nbsp; a one-line <b>prompt</b> &nbsp;·&nbsp; a clean <b>tmux</b>
+</p>
 
-## What it gives me
+<p align="center">
+  <img alt="macOS" src="https://img.shields.io/badge/macOS-zsh-0a84ff">
+  <img alt="Linux" src="https://img.shields.io/badge/Linux-bash-30d158">
+  <img alt="no sudo" src="https://img.shields.io/badge/sudo-not%20needed-8e8e93">
+  <img alt="no Nerd Font" src="https://img.shields.io/badge/Nerd%20Font-not%20needed-8e8e93">
+</p>
 
-- **One set of working rules.** [`claude/CLAUDE.md`](claude/CLAUDE.md) tells Claude how to think before coding, keep changes small, ask before deciding things that are mine to decide, and write replies I can read on a phone.
-- **Skills for the work I repeat.** Coding to my principles, debugging, reviews, figures, reports, slides, paper explainers, autonomous research runs.
-- **Fixed models.** `opus` means the same version on every machine, and helper agents run on a tier I chose.
-- **No permission prompts for everyday work.** Listed commands run at once; everything else is judged by Claude Code's auto mode.
-- **Trash by default.** Claude moves files to a trash folder with `trash` and keeps `rm` for things not worth keeping.
+```
+robotics2 ~/project/src myenv 42s ›                          the prompt
 
-## Set it up
+ main  1 zsh  2 claude  3 train                18:21  robotics2    the tmux bar
+```
 
-On the Mac (the machine that holds the GitHub login):
+Edit a file here on the Mac, run two commands, and the Mac, rikhat_ws, robotics1, robotics2, robotics3 and robomed4 all behave the same.
+
+## Quick start
+
+**On the Mac** (it holds the GitHub login):
 
 ```bash
 git clone git@github.com:rihat99/dotfiles.git ~/dotfiles
-cd ~/dotfiles && bash install.sh
+cd ~/dotfiles && bash install.sh --shell --tmux
 ```
 
-Every other machine gets it from the Mac, since they have no GitHub login:
+**On every other machine**, from the Mac:
 
 ```bash
-bash sync.sh                 # all machines
-bash sync.sh robotics3       # one machine
+bash sync.sh --shell --tmux              # all machines
+bash sync.sh --shell --tmux robotics3    # one machine
 ```
 
-Then run `claude` once on a new machine and log in. `install.sh` is safe to run again at any time and needs no `sudo`.
+Then run `claude` once on a new machine and log in. The installer is safe to run again at any time.
 
-## Change something
+## Everyday use
 
-Edit a file here, then:
-
-```bash
-cd ~/dotfiles
-bash install.sh --no-tools                        # apply on this machine (seconds)
-git commit -am "what changed" && git push         # keep the history
-bash sync.sh --no-tools                           # send it to the other machines
-```
-
-`CLAUDE.md`, the skills, the status line and `tmux.conf` are links into this folder, so on the Mac an edit is live at once. `settings.json` (permissions and hooks) and the agents are written out by `install.sh`, so they need the first command. A Claude session that is already open picks up new settings after a restart.
-
-`sync.sh` skips a machine whose copy has its own edits or commits, so nothing is lost; bring those changes back here first, or pass `--force` to overwrite them.
-
-## The terminal parts (optional)
-
-Two parts are off until I switch them on, machine by machine. A machine remembers its choice in `~/.config/dotfiles/parts`, so later installs and syncs keep it.
-
-```bash
-bash install.sh --shell --tmux            # on this machine
-bash sync.sh --shell --tmux robotics2     # on another machine
-bash install.sh --no-shell                # off again (same for --no-tmux)
-bash install.sh --tmux-theme=pink         # tmux colours: navy (default), vanilla or pink
-```
-
-Passing the flag again updates the downloaded projects; a plain run never downloads.
-
-**`--shell`: the prompt.** [oh-my-zsh](https://github.com/ohmyzsh/ohmyzsh) on the Mac (with suggestions from history and syntax colours while typing) or [oh-my-bash](https://github.com/ohmybash/oh-my-bash) on Linux, and the [starship](https://starship.rs) prompt on both, so every machine looks the same:
-
-```
-robotics2 ~/project/src myenv 42s › 
-```
-
-That is, on one line: host name (only over SSH), folder, conda or virtualenv, and the run time of a command that took over 5 seconds. No git. The `›` is green and turns red after a failed command. To change the look, edit [`shell/starship.toml`](shell/starship.toml). It uses no Nerd Font, only characters that the Monaco font has, and the terminal's own 16 colours.
-
-On the Mac the part also adds an iTerm profile named `dotfiles` ([`iterm/dotfiles.json`](iterm/dotfiles.json)) that sets those 16 colours to the Apple system colours, for light and dark mode. It inherits everything else from the `Default` profile. To use it: iTerm Settings → Profiles → `dotfiles` → Other Actions → Set as Default. The installer adds one block to `~/.zshrc` or `~/.bashrc` that loads [`shell/zshrc.zsh`](shell/zshrc.zsh) or [`shell/bashrc.bash`](shell/bashrc.bash) and changes nothing else in that file. Claude's own command shell skips all of it.
-
-**`--tmux`: [Oh my tmux](https://github.com/gpakosz/.tmux).** A status bar with the session name on the left, the windows, and the time and host on the right; the word `PREFIX` shows while the prefix key is pressed. Its extra keys: `<prefix> -` and `<prefix> _` split, `<prefix> h/j/k/l` move between panes, `<prefix> +` maximises a pane, `<prefix> m` toggles the mouse, `<prefix> r` reloads. My own keys are kept: prefix `Alt-a` (backup `Ctrl-b`), `Alt-1..9` and `Alt-p/n` switch windows, `<prefix> C` opens a window in the current folder. They live at the end of [`tmux/tmux.conf.local`](tmux/tmux.conf.local), which is Oh my tmux's own settings file; the content of the status bar is set there too. Without this part tmux uses the plain [`tmux/tmux.conf`](tmux/tmux.conf).
-
-The colours are a theme, one small file in [`tmux/themes/`](tmux/themes): `navy` (default), `vanilla` (the colours Oh my tmux ships with) and `pink`. `--tmux-theme=NAME` switches, a running tmux changes at once, and the machine remembers the choice (the link `~/.config/dotfiles/tmux-theme.conf`). A new theme is a new file there with the same 16 names.
-
-## The skills
-
-A skill is a set of instructions Claude loads only when the task calls for it.
-
-| Skill | Claude uses it when I ask for |
+| I want to | Command |
 |---|---|
-| `code` | any real code change or code review. It carries my ten laws, twelve chapters of principles (architecture, API design, naming, code, determinism and performance, testing, docs, releases, repository layout, agent files, review, applications) and the C++/CUDA rules. |
-| `debugging` | something is broken and the cause is unknown: a bug, a flaky test, NaN, a CUDA error, a slowdown. |
-| `adversarial-review` | a second opinion on important code, numbers or conclusions, from a fresh agent that only reads. |
-| `figure` | a static figure or schematic as SVG. |
-| `latex-report` | a PDF report or paper draft. |
-| `slides` | a slide deck (.pptx). |
-| `explain-html` | a web page that explains something. |
-| `explain-paper` | explainer pages for research papers, one page per paper plus an index for a collection. |
-| `self-compact` | "compact yourself": Claude types `/compact` into its own terminal. Works inside tmux or in a background session; elsewhere Claude prints the line for me to paste. |
-| `autoresearch` | an autonomous research run: intake interview, notes per task, helper agents, GPU picking, compacting by itself at task boundaries. |
+| apply an edit on this machine | `bash install.sh --no-tools` |
+| send it to the other machines | `git commit -am "what changed" && git push && bash sync.sh --no-tools` |
+| change the tmux colours | `bash install.sh --tmux-theme=pink` (`navy`, `vanilla`, `pink`) |
+| switch a part off | `bash install.sh --no-shell` or `--no-tmux` |
+| update oh-my-zsh, starship, Oh my tmux | pass `--shell --tmux` again |
+| tidy up leftovers | `bash cleanup.sh`, then `bash cleanup.sh --yes` |
 
-The principle chapters live in [`claude/skills/code/references/`](claude/skills/code/references/). This is their home: edit them here. Ideas borrowed from other people's skills (ponytail, mattpocock/skills, superpowers) are in `code/SKILL.md` and `debugging/SKILL.md`; the chapters are mine.
+Good to know:
 
-`autoresearch` started as a copy of a colleague's skill (ramazan793/autoresearch_skill) and is now kept here: it no longer follows that repo, has no Telegram notifications, and its compact mechanism moved into `self-compact`. Two of its files run as hooks, registered in `claude/settings.json`: one warns Claude when the context of a research session grows past 350k tokens, the other puts the task's `STATE.md` back after a compact. `self-compact` adds a third hook that types the queued `/compact` line.
+- Most files are links into this folder, so on the Mac an edit is live at once. `settings.json` and the agents are generated, so they need `install.sh`.
+- A machine remembers which parts and which theme it has. Plain runs keep them and never download anything.
+- `sync.sh` skips a machine whose copy has its own edits, so nothing is lost. `--force` overwrites.
+- An open Claude session picks up new settings after a restart.
 
-## The helper agents
+## What is inside
 
-Claude can hand part of a task to a helper with a clean context. The pinned ones:
+### Claude Code
 
-| Agent | Model tier | For |
+- **Rules.** [`claude/CLAUDE.md`](claude/CLAUDE.md): think before coding, keep changes small, ask before deciding what is mine to decide, write replies I can read on a phone.
+- **Skills.** Instructions Claude loads only when the task calls for them.
+- **Fixed models.** `opus` means the same version on every machine.
+- **Few permission prompts.** Everyday commands run at once.
+- **Trash, not `rm`.** Deleted files can be brought back.
+
+| Skill | Used for |
+|---|---|
+| `code` | any real code change or review, by my principles |
+| `debugging` | something is broken and the cause is unknown |
+| `adversarial-review` | a second opinion from a fresh, read-only agent |
+| `figure` | a figure or schematic as SVG |
+| `latex-report` | a PDF report or paper draft |
+| `slides` | a slide deck (.pptx) |
+| `explain-html` | a web page that explains something |
+| `explain-paper` | explainer pages for research papers |
+| `self-compact` | "compact yourself" |
+| `autoresearch` | an autonomous research run |
+
+| Helper agent | Model tier | For |
 |---|---|---|
-| `worker` | opus | real subtasks: design, tricky code, experiments. It cannot start helpers of its own. |
-| `light` | sonnet | mechanical work: searching, summarising, converting. |
-| `adversary` | opus, maximum effort, read-only | independent criticism. |
-| `mars_*` | mixed | only inside `autoresearch`. |
+| `worker` | opus | real subtasks: design, tricky code, experiments |
+| `light` | sonnet | mechanical work: searching, summarising, converting |
+| `adversary` | opus, maximum effort, read-only | independent criticism |
+| `mars_*` | mixed | only inside `autoresearch` |
 
-## Models
+### The prompt (`--shell`)
+
+[starship](https://starship.rs) on top of [oh-my-zsh](https://github.com/ohmyzsh/ohmyzsh) (Mac) or [oh-my-bash](https://github.com/ohmybash/oh-my-bash) (Linux).
+
+```
+robotics2 ~/project/src myenv 42s ›
+```
+
+| Piece | Meaning |
+|---|---|
+| `robotics2` | host, only over SSH, cut at the first dash |
+| `~/project/src` | folder |
+| `myenv` | conda or virtualenv |
+| `42s` | run time of a command that took over 5 seconds |
+| `›` | green, red after a failed command |
+
+No git, no second line, no special font. Edit the look in [`shell/starship.toml`](shell/starship.toml).
+
+**Mac colours.** The part adds an iTerm profile named `dotfiles` with the Apple system colours for light and dark mode. Switch it on once: iTerm Settings → Profiles → `dotfiles` → Other Actions → Set as Default.
+
+### tmux (`--tmux`)
+
+[Oh my tmux](https://github.com/gpakosz/.tmux) with my keys and a trimmed status bar: session, windows, time, and the host on Linux. The word `PREFIX` shows while the prefix key is held.
+
+| Keys | Action |
+|---|---|
+| `Alt-a` | the prefix (`Ctrl-b` also works) |
+| `Alt-1` … `Alt-9`, `Alt-p`, `Alt-n` | switch windows, no prefix needed |
+| prefix `c` / `C` | new window / new window in the current folder |
+| prefix `-` / `_` | split below / split to the right |
+| prefix `h` `j` `k` `l` | move between panes |
+| prefix `+` | maximise a pane |
+| prefix `x` / `&` | close the pane / the window |
+| prefix `m` | mouse on or off |
+| prefix `r` | reload the config |
+
+Themes are small files in [`tmux/themes/`](tmux/themes): `navy` (default), `vanilla`, `pink`. A running tmux changes colour at once. To add one, copy a file and change its 16 colours.
+
+## Details
+
+<details>
+<summary><b>Models</b></summary>
 
 [`claude/models.json`](claude/models.json) is the one place where model versions live:
 
@@ -116,41 +141,57 @@ Claude can hand part of a task to a helper with a clean context. The pinned ones
 }
 ```
 
-`session` is the model a terminal session starts on, `subagents` the tier a helper gets when nothing else picks one. To move to a new version, change the `id` and run the three commands from "Change something".
+`session` is the model a terminal session starts on, `subagents` the tier a helper gets when nothing else picks one. To move to a new version, change the `id`, then install and sync.
 
-Why pin: without it the same alias resolved to different versions on different machines. A Claude Code too old for a pinned id fails with `API Error: 400 ... does not support this model`; run `claude update` there. The desktop app ignores these defaults and uses its own model picker.
+A Claude Code too old for a pinned id fails with `API Error: 400 ... does not support this model`; run `claude update` there. The desktop app ignores these defaults and uses its own model picker.
+</details>
 
-## What Claude may do without asking
+<details>
+<summary><b>What Claude may do without asking</b></summary>
 
 Set in [`claude/settings.json`](claude/settings.json):
 
 - **Runs freely**: reading and searching files, copying, moving and deleting, Python tooling (`uv`, `pytest`, `ruff`), LaTeX, `git`, `tmux`, `kill` and `pkill`.
-- **Blocked**: reading `.env` files and SSH, AWS or Claude credentials. No command is blocked or set to ask by a rule.
+- **Blocked**: reading `.env` files and SSH, AWS or Claude credentials.
 
-A listed command runs at once, with no check: that includes `rm`, every `git` command (force-push too), `kill`, `pkill` and `killall`. Anything not listed, such as `sudo`, goes through Claude Code's auto mode, which judges each command and refuses the destructive ones. The list is still worth keeping: it makes common commands instant, and it is what lets them run where auto mode is off (`claude -p` scripts, the desktop app in manual mode). Claude Code itself refuses `rm -rf /` and `rm -rf ~` whatever the rules say. Other choices in that file: updates follow the `stable` channel, and chat transcripts are kept 90 days.
+A listed command runs at once, with no check: that includes `rm`, every `git` command (force-push too) and `kill`. Anything not listed, such as `sudo`, goes through Claude Code's auto mode, which judges each command and refuses the destructive ones. Claude Code itself refuses `rm -rf /` and `rm -rf ~` whatever the rules say. Updates follow the `stable` channel, and chat transcripts are kept 90 days.
+</details>
 
-## Deleting
+<details>
+<summary><b>Deleting and the trash</b></summary>
 
-Claude's rules tell it to run `trash <paths>` where it would run `rm`, and to keep `rm` for caches, build output and anything too big to move. Inside a git repo the files land in that repo's `trash/` folder, elsewhere in `~/.trash/`. Nothing in the trash is overwritten; an older item with the same name gets a timestamp. I empty the trash myself.
+Claude runs `trash <paths>` where it would run `rm`, and keeps `rm` for caches, build output and anything too big to move. Inside a git repo the files land in that repo's `trash/` folder, elsewhere in `~/.trash/`. Nothing in the trash is overwritten; an older item with the same name gets a timestamp. I empty the trash myself.
 
 On the Mac `~/.trash` is the Finder Trash, which Finder empties after 30 days. A path on a different disk than its trash folder is refused, because moving it would copy everything; Claude then uses `rm` and says so, or I set `TRASH_DIR` to a folder on that disk.
+</details>
 
-## What differs per machine
+<details>
+<summary><b>More on the skills</b></summary>
+
+- `code` carries ten laws, twelve chapters of principles and the C++/CUDA rules. The chapters live in [`claude/skills/code/references/`](claude/skills/code/references/); edit them there. Ideas borrowed from other people's skills (ponytail, mattpocock/skills, superpowers) are in `code/SKILL.md` and `debugging/SKILL.md`.
+- `self-compact` makes Claude type `/compact` into its own terminal. It works inside tmux or in a background session; elsewhere Claude prints the line for me to paste.
+- `autoresearch` started as a copy of a colleague's skill (ramazan793/autoresearch_skill) and is now kept here, without Telegram. Two of its files run as hooks: one warns Claude when a research session grows past 350k tokens, the other puts the task's `STATE.md` back after a compact.
+</details>
+
+<details>
+<summary><b>How the terminal parts are wired</b></summary>
+
+- The shell part adds one block to `~/.zshrc` or `~/.bashrc` that loads [`shell/zshrc.zsh`](shell/zshrc.zsh) or [`shell/bashrc.bash`](shell/bashrc.bash), and changes nothing else in that file. Claude's own command shell skips it.
+- With the tmux part on, `~/.tmux.conf` is [`tmux/tmux.omt.conf`](tmux/tmux.omt.conf): it loads the theme, then Oh my tmux, which reads [`tmux/tmux.conf.local`](tmux/tmux.conf.local) (status bar content and my keys). With the part off, tmux uses the plain [`tmux/tmux.conf`](tmux/tmux.conf).
+- A machine's choices live in `~/.config/dotfiles/`: `parts` and the link `tmux-theme.conf`.
+- The Mac's machine name is never shown; only Linux machines show a host.
+</details>
+
+<details>
+<summary><b>What differs per machine</b></summary>
 
 - **Login**: once per machine.
 - **Tools**: `install.sh` installs what the skills need for the current user: `uv` and a small Python environment, `jq`, `tectonic` (LaTeX), `resvg` (SVG to PNG), `node` and LibreOffice on Linux. On the Mac slides render through PowerPoint. Web pages are screenshotted only where Chrome exists: the Mac, rikhat_ws and robotics1.
-- **Mac only**: the draw.io plugin (`claude/settings.macos.json`).
+- **Mac only**: the draw.io plugin (`claude/settings.macos.json`) and the iTerm profile.
+</details>
 
-## Housekeeping
-
-```bash
-bash cleanup.sh          # show leftovers: old handoffs, downloads, *.bak files
-bash cleanup.sh --yes    # move them to the trash
-```
-
-It only moves things to the trash and never touches chats.
-
-## Where things are
+<details>
+<summary><b>Where things are</b></summary>
 
 | Path | What it is |
 |---|---|
@@ -158,16 +199,16 @@ It only moves things to the trash and never touches chats.
 | `claude/settings.json` | permissions, hooks and other Claude Code settings; `settings.macos.json` adds the Mac-only part |
 | `claude/models.json` | model versions and effort per tier |
 | `claude/agents/` | the helper agents |
-| `claude/skills/` | the skills kept in this repo |
-| `claude/statusline.sh` | the status bar: model, context used, 5-hour and 7-day usage |
+| `claude/skills/` | the skills |
+| `claude/statusline.sh` | Claude's status line: model, context used, 5-hour and 7-day usage |
 | `claude/keybindings.json` | keyboard shortcuts |
+| `shell/` | `starship.toml` (prompt), `zshrc.zsh` (Mac), `bashrc.bash` (Linux) |
+| `iterm/dotfiles.json` | iTerm profile with the terminal colours |
 | `tmux/tmux.conf` | plain tmux config, used when the tmux part is off |
-| `tmux/tmux.conf.local` | Oh my tmux settings, status bar content and my keys, used when the tmux part is on |
-| `tmux/tmux.omt.conf` | `~/.tmux.conf` when the tmux part is on: loads the theme, then Oh my tmux |
-| `tmux/themes/` | status bar colours: `navy.conf`, `vanilla.conf`, `pink.conf` |
-| `shell/` | the optional shell part: `starship.toml` (prompt), `zshrc.zsh` (Mac), `bashrc.bash` (Linux) |
-| `iterm/dotfiles.json` | iTerm profile with the terminal colours (Mac, shell part) |
+| `tmux/tmux.omt.conf`, `tmux/tmux.conf.local` | tmux config when the part is on |
+| `tmux/themes/` | status bar colours |
 | `bin/trash` | the trash helper |
-| `bin/render_config.py` | writes `~/.claude/settings.json` and the agents from the files above; hooks another program added on a machine are kept |
+| `bin/render_config.py` | writes `~/.claude/settings.json` and the agents; hooks another program added on a machine are kept |
 | `install.sh`, `sync.sh`, `cleanup.sh` | set up this machine, copy to the others, tidy up |
 | `tests/` | checks for the hooks: `bash tests/verify_self_compact.sh`, `python3 tests/test_autoresearch_hooks.py` |
+</details>
