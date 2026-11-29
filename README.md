@@ -57,6 +57,7 @@ A machine remembers its parts and its theme, so plain runs keep them. `sync.sh` 
 | `code` | any real code change or review |
 | `debugging` | something is broken and the cause is unknown |
 | `adversarial-review` | a second opinion from a fresh, read-only agent |
+| `writing` | any text for a person: a paper, a README, a report |
 | `figure` | a figure or schematic as SVG |
 | `latex-report` | a PDF report or paper draft |
 | `slides` | a slide deck (.pptx) |

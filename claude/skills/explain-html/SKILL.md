@@ -17,6 +17,8 @@ Write (in the reply, briefly) before touching HTML:
 
 If the scope is unclear or the page would be long, ask before building.
 
+The page's text follows the `writing` skill: public register, `references/web-page.md` of that skill. A page that only the user reads (a result summary, a plan) uses the internal register, `references/internal.md`.
+
 ## 2. Design rules
 
 Read `references/design.md` once; the short version:

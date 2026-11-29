@@ -20,6 +20,8 @@ Reader: {{READER}}, on a laptop and on a phone.
    - §8 tables, only to pick each method's own numbers on shared benchmarks;
    - §9a–b and the §11 JSON record;
    - §12 Verification log. Its corrections win over the earlier sections.
+4. The writing rules for the hand-written text: `~/.claude/skills/writing/SKILL.md`, then the section
+   `## Card: blog explainer` of `~/.claude/skills/writing/references/web-page.md`.
 
 ## Reading order (also the prev/next order of the paper pages)
 {{READING_ORDER}}

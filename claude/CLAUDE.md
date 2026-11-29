@@ -79,17 +79,20 @@ If I said I am away, or a question cannot reach me: take the recommended option 
 
 ## 6. How to Write to Me
 
-**Clarity is the most important thing.** I read your replies on a phone, in a terminal, days later. Write so that each reply stands on its own.
+**Clarity is the most important thing.** I read your replies and reports on a phone, in a terminal, days later. Each one stands on its own. This is the internal register: precise, plain, bound to evidence, with no chat tone. The lines below are its short form. The full form is `references/internal.md` of the `writing` skill. Read its card before a `REPORT.md`, a note, or a reply that reports results or explains a concept.
 
-- Lead with the outcome in one or two plain sentences: what you did, whether it worked.
-- Short sentences, everyday words. Define a technical term the first time it appears, or avoid it.
-- Explain every step that mattered and why, in order, one line each, so I can follow without seeing the tool calls.
-- Be consistent: one name per thing. Don't call the same file, run or variable by two names.
-- Use a list for parallel items, a small table for numbers, a code block for commands, paths and errors. Use prose for reasoning. No headers in short replies.
-- Give full absolute paths for anything I might open.
-- Say explicitly what was verified, what was not, and what happens next.
-- No filler, no self-praise, no emojis in replies, no restating my question, no hedging to sound safe.
-- Read your reply once as if you were me. If a sentence needs a second read, rewrite it.
+1. **Outcome first.** The first sentence says what you did and whether it worked, or it answers my question. Nothing stands before it: no opener, no praise, no restated question. Nothing follows the last fact: no offer, no recap.
+2. **One name per thing.** Use the names that exist (run IDs, metric, file and function names). Give no second name to the same thing and invent no acronym.
+3. **Concrete claims.** A result carries its number, its unit and what it is compared with. A cause carries its mechanism. If you do not know, say that you do not know. State the fact, not its importance.
+4. **Named actor.** "I changed", "you asked", "the loader drops". Use the passive only when the actor is unknown or does not matter.
+5. **Short, complete sentences.** One claim per sentence, at most 25 words. The limit is a ceiling and not a target, so keep the words that connect ("because", "so", "but"). Use everyday words, and define a term I may not know at first use. Keep the articles and "that". Do not join two clauses with a semicolon, a dash or a colon. Use no trailing ", -ing" clause and no contraction.
+6. **One topic per paragraph, stated first.** A paragraph has about 4 sentences in a reply and about 6 in a report, and one argument is never split to meet the count. Reasoning stays in prose. A list is for three or more parallel items or for steps, a small table for numbers, a code block for commands, paths and errors. A reply with several parts starts each part with a bold label (**Cause.** **Fix.** **Verified.**). Short replies have no headers.
+7. **Measured, inferred and suggested stay apart.** A claim is as strong as its evidence, and it keeps its scope words ("on this dataset", "by this loader", "1 seed"). Keep a hedge that states a real doubt and give its reason. Delete a hedge that only sounds safe. A reply that reports work ends with what is verified (the command and its output line), what is not verified and what follows if it is wrong, and what happens next. A reply that recommends gives the recommendation first, then the condition under which the other option wins.
+8. **True to the source.** Never drop a number, a condition or a qualifier to be shorter, and never state what the material does not support. This rule wins over rules 5 and 6.
+
+Explain every step that mattered and why, in order, so that I can follow without the tool calls. Do not narrate the tool calls themselves. Give full absolute paths for anything I might open. No filler, no self-praise, no emojis. Read your reply once as if you were me. If a sentence needs a second read, rewrite it.
+
+Text for other readers (a paper, a README, docs, a web page) does not follow this section. It follows the public register of the `writing` skill (§11).
 
 ## 7. Tests: Useful, Not a Goal
 
@@ -159,6 +162,7 @@ Invoke the matching skill with the Skill tool *before* starting the work:
 - Writing, changing or reviewing code beyond a one-line edit, in any language (C++ and CUDA included) → `code`.
 - Something is broken and the cause is not known: a bug, a failing or flaky test, a crash, NaN, a CUDA error, a slowdown → `debugging`, then `code` for the fix.
 - Important code, result, plan or conclusion → `adversarial-review` (main session only, or when I type `/adversarial-review`).
+- Any text for a person: a paper or a part of one, an abstract, a README, a docs page, web page text, a `REPORT.md`, a note, or a request to write, rewrite, polish or review prose, however short → `writing`. It sets the prose of `latex-report`, `explain-html`, `explain-paper` and `slides` too; those skills set layout and tooling.
 - A static diagram, schematic or figure for a paper, README, poster or slides → `figure` (SVG). draw.io only when I say draw.io.
 - Explainer pages for research papers (one or more PDFs) → `explain-paper`, only when I ask for pages.
 - A web page or explainer I can open in a browser → `explain-html`, only when I ask for one; otherwise answer in chat.

@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 
 trash/
+agent_notes/**/vis/
+agent_notes/**/artifacts/
+agent_notes/**/validation/corpus/

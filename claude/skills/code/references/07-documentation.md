@@ -7,6 +7,9 @@ to the internal bar and must be true. Code is cited by path and symbol, which on
 number. Pages speak in the present tense to a reader with no history; history lives in the changelog and the
 decision records.
 
+This chapter fixes the structure of the docs: which pages exist and what goes on each. The prose inside a page follows
+the `writing` skill, `references/readme-and-docs.md` of that skill.
+
 ## Principles
 
 ### 7.1 Write each page as exactly one of four kinds: tutorial, how-to guide, reference, or explanation [Law 9]

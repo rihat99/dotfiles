@@ -19,6 +19,7 @@ Ask the user (with options) when the audience, the length or the main message is
 ## 2. Rules
 
 - **Text**: title ≤ 10 words (as a claim), all other text on the slide ≤ 20 words together. Never more than 4 bullets, never sub-bullets, never full sentences in bullets. Minimum 24 pt body, 36 pt titles; nothing below 18 pt, not even captions or axis labels. The helper below refuses slides that break these limits.
+- **Wording**: the words on slides and in speaker notes follow the shared base of the `writing` skill (one term per thing, concrete claims, no decoration). The limits on text above still hold.
 - **One visual per slide**: a figure (made with the `figure` skill), a plot, a photo, a big number, a short table (≤ 4 × 4). Text-only slides are allowed only as section dividers or the closing slide.
 - **One style**: one font family (Calibri; Arial as fallback), one accent color, white background (or one solid dark color for the title and closing slide), consistent margins, titles always in the same place. Decide these once and never vary.
 - **Never**: accent stripes or color bars, lines under titles, gradients, drop shadows, clip art, icons that carry no meaning, logos on every slide, animations, more than one chart per slide, more than one highlight color.

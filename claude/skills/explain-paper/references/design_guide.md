@@ -635,6 +635,8 @@ how well it works, and what really carries it. Rules are cited as "§6 D7".
   inside the section they belong to, with a one-sentence summary outside.
 
 ### B. Text
+Page prose follows `~/.claude/skills/writing/SKILL.md` and `~/.claude/skills/writing/references/web-page.md` (public
+register). The limits below hold on top of them.
 - **B1 h2** ≤ 15 words, one claim: "One frozen encoder, one fine-tuned neck, one trained query decoder", not "Method".
   The method comes before any criticism of the code.
 - **B2 Ledes** ≤ 60 words, evidence chips not counted: the section lede (`<p class="lede">` right after the h2) and

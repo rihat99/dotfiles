@@ -87,6 +87,9 @@ present. Mid-task questions obey working hours (§6).
 - `REPORT.md` is self-contained: what the baseline is, what each variant changes
   vs. baseline, the metric table, absolute paths to figures. The user may read
   it days later with zero context in their head.
+- `REPORT.md` and the task notes follow the internal register of the `writing`
+  skill (`~/.claude/skills/writing/references/internal.md`). Its report
+  skeleton covers what the bullet above requires.
 
 ## 4. Git
 
@@ -116,6 +119,7 @@ Delegation (details: `references/subagent_playbook.md`, Delegation). The main ag
   answer, say it in the first line of the reply (done, results, crash,
   question) with the absolute path to the details, and record it in the task
   `STATE.md`.
+- Replies to the user follow the same internal register as `REPORT.md` (§3).
 - Working hours: **10:00–22:00 Asia/Dubai** (user may adjust per situation).
   Check with `TZ=Asia/Dubai date +%H`.
   - Inside working hours: you may ask and wait for the answer.

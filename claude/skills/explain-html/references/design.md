@@ -21,7 +21,7 @@ Borrowed from what works in Archify's design system and from the common failures
 - One family: the system stack (`-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif`); monospace for code only.
 - Hierarchy from size and weight, not from color or decoration.
 - Headings are claims. "Smoothing removes 40 % of the jitter" beats "Results".
-- Paragraphs ≤ 5 sentences, one idea each. Lists for parallel items only.
+- Paragraphs, lists and wording follow the `writing` skill (`references/web-page.md`), not this file.
 
 ## Figures and tables
 

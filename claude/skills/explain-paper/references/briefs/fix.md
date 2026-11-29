@@ -16,6 +16,8 @@ findings are in `{{NOTES}}/check_<slug>.md`, or in the findings file your spawn 
   sections.
 - **PDFs.** Paths are in your spawn prompt. Read pages with the Read tool (`pages`) or with `{{PYTHON}}` + pymupdf.
 - **Design guide.** `{{SKILL}}/references/design_guide.md`; §6 is the page standard. Read only the sections you need.
+- **Writing rules.** Read `~/.claude/skills/writing/SKILL.md` and the section `## Card: blog explainer` of
+  `~/.claude/skills/writing/references/web-page.md` before your first text edit.
 
 Save context: grep and read the page in parts; never read `site.js` or `site.css`; keep command output short.
 

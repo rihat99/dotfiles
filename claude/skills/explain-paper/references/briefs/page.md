@@ -33,6 +33,8 @@ how well, in a few minutes, without opening the PDF.
 5. **Your cropped figures**: `{{OUT}}/assets/<slug>/`. Show them full column width, never as thumbnails. If you crop a
    new one, use `{{SKILL}}/scripts/extract_figure.py` (at least 2600 px wide).
 6. **Code**, read-only and never run, only when the notes leave a detail vague. Its path is in the notes' Meta.
+7. **The writing rules** for the page text: `~/.claude/skills/writing/SKILL.md`, then the section
+   `## Card: blog explainer` of `~/.claude/skills/writing/references/web-page.md`.
 
 ## Save context
 A page is 100–200 KB and the guide is long; agents have run out of room before editing. Grep before reading; read

@@ -21,7 +21,7 @@ Before writing, settle (ask with options when unclear): reader, purpose, length,
 - Equations only when needed; define every symbol the first time; number only equations you refer to.
 - Code only when essential, short, in `lstlisting`/`minted` is not needed; use `verbatim` or a monospace block.
 
-Read `references/writing.md` for the prose rules.
+Prose follows the `writing` skill. A report that only the user reads uses its internal register, `references/internal.md` of that skill. A paper draft or a document for other readers uses its public register, `references/paper.md`. Two points of form stay here: each number has a precision that matches the measurement (12.3 mm, not 12.3456), and all figures share one style.
 
 ## 3. Design
 

@@ -180,6 +180,8 @@ Notes on the phases:
 - **Figures.** Crop paper figures at 2600 px or more with `scripts/extract_figure.py`, as JPEG at quality 93 with 4:4:4
   chroma. Show them full column width, never as thumbnails: a soft crop looks worse than the paper itself.
 - **Internal words.** Internal words never appear on a page: no "digest", "brief", "agent" or "our notes file".
+- **Writing.** Page text follows the `writing` skill, public register (`references/web-page.md`). The page standard's
+  limits (guide §6) still hold.
 - **Visual check.** Every page is rendered with `scripts/check_page.sh`. The agent opens every PNG, zooms into both
   diagrams and screenshots the hidden states. A page counts as finished only when the script exits 0: the console
   is clean (no `[standard]` line) and no referenced file is missing.

@@ -92,7 +92,7 @@ Each numbered chapter opens with its short rule, then numbered principles (rule,
 | `references/04-code.md` | writing more than a few lines: function shape, classes, comments, docstrings, types, `repr` |
 | `references/05-state-determinism-performance.md` | touching randomness, dtype or device, a hot loop, or anything done for speed |
 | `references/06-testing.md` | writing or changing tests, goldens, tolerances, test tiers or the runner config |
-| `references/07-documentation.md` | writing a README, a docs page, a design note, a changelog entry, or citing code |
+| `references/07-documentation.md` | writing a README, a docs page, a design note, a changelog entry, or citing code (the prose of a page follows the `writing` skill) |
 | `references/08-decisions-compatibility-releases.md` | a change that is costly to undo, a deprecation, a file format, a release |
 | `references/09-repository.md` | creating a repository, moving files, adding data, dependencies or CI |
 | `references/10-agents.md` | writing a project `CLAUDE.md`, a nested one, a skill, or a hand-off |
