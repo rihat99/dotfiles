@@ -66,6 +66,8 @@ A machine remembers its parts and its theme, so plain runs keep them. `sync.sh` 
 | `self-compact` | "compact yourself" |
 | `autoresearch` | an autonomous research run |
 
+The `autoresearch` skill is a modified copy of [MARS](https://github.com/ramazan793/autoresearch_skill).
+
 ## The prompt
 
 [starship](https://starship.rs) on top of [oh-my-zsh](https://github.com/ohmyzsh/ohmyzsh) (macOS) or [oh-my-bash](https://github.com/ohmybash/oh-my-bash) (Linux).
