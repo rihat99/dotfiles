@@ -28,10 +28,20 @@ import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CL = os.path.expanduser("~/.claude")
+AGY = os.path.expanduser("~/.gemini/antigravity-cli")
 TIERS = ("fable", "opus", "sonnet")
 # keys the repo once set and later dropped: removed from the live file (everything else it does not define is kept)
 RETIRED_KEYS = ("skipDangerousModePermissionPrompt", "skipWorkflowUsageWarning")
 RETIRED_ENV = ("CLAUDE_AFK_TIMEOUT_MS",)
+RETIRED_AGY_DENY = (
+    "read_file(.env)",
+    "read_file(.env.*)",
+    "read_file(**/.env)",
+    "read_file(**/.env.*)",
+    "read_file(~/.ssh/*)",
+    "read_file(~/.aws/*)",
+    "read_file(~/.claude/.credentials.json)",
+)
 EFFORTS = ("low", "medium", "high", "xhigh")  # max is per session only, not a tier default
 SKILL_HOOK = "/.claude/skills/"  # a hook command with this path is ours, whatever version wrote it
 
@@ -139,6 +149,59 @@ def render_agents(models):
     print("    agents %s" % (("rendered: " + " ".join(changed)) if changed else "unchanged"))
 
 
+def render_agy_settings():
+    """Merge antigravity/settings.json into ~/.gemini/antigravity-cli/settings.json.
+
+    Preserves machine-local keys (such as trustedWorkspaces) and merges permissions
+    per list so local "Always Allow" approvals stay intact.
+    """
+    repo = json.load(open(os.path.join(REPO, "antigravity", "settings.json")))
+    os.makedirs(AGY, exist_ok=True)
+    dst = os.path.join(AGY, "settings.json")
+    old = {}
+    if os.path.isfile(dst):
+        try:
+            old = json.load(open(dst))
+        except ValueError as e:
+            sys.exit("%s is not valid JSON (%s); fix or move it first, nothing was written" % (dst, e))
+    new = dict(old)
+    new.update(repo)
+    old_perms = old.get("permissions", {})
+    repo_perms = repo.get("permissions", {})
+    if old_perms or repo_perms:
+        home = os.path.expanduser("~")
+        merged_perms = dict(old_perms)
+        for key, items in repo_perms.items():
+            existing = list(merged_perms.get(key, []))
+            if key == "deny":
+                retired = set(RETIRED_AGY_DENY) | {
+                    re.sub(r"\(~/", "(" + home + "/", x) for x in RETIRED_AGY_DENY
+                }
+                existing = [x for x in existing if x not in retired]
+            for item in items:
+                # Antigravity's terminal sandbox requires absolute paths, not ~/ or globs
+                expanded = re.sub(r"\(~/", "(" + home + "/", item)
+                if expanded not in existing:
+                    existing.append(expanded)
+            merged_perms[key] = existing
+        new["permissions"] = merged_perms
+    if old == new:
+        print("    agy settings.json unchanged")
+        return
+    if old:
+        trash = os.path.expanduser("~/.trash")  # on macOS the Finder Trash
+        os.makedirs(trash, exist_ok=True)
+        bak = os.path.join(trash, "agy-settings.json.%s" % time.strftime("%Y%m%d-%H%M%S"))
+        with open(bak, "w") as f:
+            json.dump(old, f, indent=2)
+    tmp = dst + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(new, f, indent=2)
+        f.write("\n")
+    os.replace(tmp, dst)
+    print("    wrote %s" % dst)
+
+
 def main():
     models = json.load(open(os.path.join(REPO, "claude", "models.json")))
     for t in TIERS:
@@ -146,6 +209,8 @@ def main():
             sys.exit("models.json: %s needs an id and an effort in %s" % (t, "/".join(EFFORTS)))
     render_settings(models)
     render_agents(models)
+    if "--agy" in sys.argv[1:]:
+        render_agy_settings()
 
 
 if __name__ == "__main__":

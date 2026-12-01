@@ -6,7 +6,8 @@
 #   bash install.sh --no-tools      # only config links (fast)
 #   bash install.sh --shell         # switch the shell part on here, or update it
 #   bash install.sh --tmux          # switch the tmux part on here, or update it
-#   bash install.sh --no-shell      # switch a part off again (same for --no-tmux)
+#   bash install.sh --agy           # switch the Antigravity CLI part on here, or update it
+#   bash install.sh --no-shell      # switch a part off again (same for --no-tmux, --no-agy)
 #   bash install.sh --tmux-theme=navy   # status bar colours: navy (default), vanilla or pink
 #
 # A part that was switched on stays on: the machine remembers it in ~/.config/dotfiles/parts,
@@ -32,7 +33,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CL="$HOME/.claude"
 OS="$(uname -s)"; ARCH="$(uname -m)"
 DO_TOOLS=1
-SHELL_FLAG=""; TMUX_FLAG=""   # on | off | "" (keep what this machine remembers)
+SHELL_FLAG=""; TMUX_FLAG=""; AGY_FLAG=""   # on | off | "" (keep what this machine remembers)
 TMUX_THEME=""                 # a name in tmux/themes, or "" (keep what this machine has)
 for a in "$@"; do
   case "$a" in
@@ -41,6 +42,8 @@ for a in "$@"; do
     --no-shell) SHELL_FLAG=off ;;
     --tmux) TMUX_FLAG=on ;;
     --no-tmux) TMUX_FLAG=off ;;
+    --agy) AGY_FLAG=on ;;
+    --no-agy) AGY_FLAG=off ;;
     --tmux-theme=*) TMUX_THEME="${a#*=}" ;;
     -h|--help) awk 'NR>1 && /^#/ {sub(/^# ?/, ""); print} NR>1 && !/^#/ {exit}' "$0"; exit 0 ;;
     *) echo "unknown flag $a (see --help)" >&2; exit 2 ;;
@@ -69,6 +72,7 @@ set_part() { # set_part NAME on|off
 }
 [ -n "$SHELL_FLAG" ] && set_part shell "$SHELL_FLAG"
 [ -n "$TMUX_FLAG" ] && set_part tmux "$TMUX_FLAG"
+[ -n "$AGY_FLAG" ] && set_part agy "$AGY_FLAG"
 
 # Clone a public repo once; pull it only on a run that passed the part's flag.
 fetch_repo() { # fetch_repo URL DIR FLAG
@@ -187,6 +191,23 @@ if part_on shell; then
 elif [ "$SHELL_FLAG" = off ]; then
   drop_rc_block
   note "shell part off: block removed from $SHELL_RC; ~/.oh-my-zsh or ~/.oh-my-bash and starship stay on disk"
+fi
+
+# ---------------------------------------------------------------- antigravity (optional)
+GM="$HOME/.gemini"
+if part_on agy; then
+  log "Antigravity CLI"
+  mkdir -p "$GM/config/rules" "$GM/antigravity-cli"
+  link "$REPO/claude/CLAUDE.md"       "$GM/GEMINI.md"
+  link "$REPO/antigravity/rules.md"   "$GM/config/rules/antigravity.md"
+  link "$REPO/antigravity/skills.json" "$GM/config/skills.json"
+  link "$REPO/claude/statusline.sh"   "$GM/antigravity-cli/statusline.sh"
+elif [ "$AGY_FLAG" = off ]; then
+  for p in "$GM/GEMINI.md" "$GM/config/rules/antigravity.md" "$GM/config/skills.json" "$GM/antigravity-cli/statusline.sh"; do
+    [ -L "$p" ] || continue
+    case "$(readlink "$p")" in "$REPO"/*) rm -f "$p"; note "removed link $p" ;; esac
+  done
+  note "agy part off: repo links removed; agy binary and settings.json stay on disk"
 fi
 
 # ---------------------------------------------------------------- skills and agents
@@ -333,11 +354,24 @@ if [ "$DO_TOOLS" = 1 ]; then
     # a stale CLI silently maps the model aliases to older models (and rejects pinned new ids)
     claude update >/dev/null 2>&1 && note "Claude Code $(claude --version 2>/dev/null | cut -d' ' -f1)" || warn "claude update failed (offline?)"
   fi
+
+  if part_on agy; then
+    if ! command -v agy >/dev/null 2>&1; then
+      note "installing Antigravity CLI"
+      curl -fsSL https://antigravity.google/cli/install.sh | bash >/dev/null 2>&1 && note "installed Antigravity CLI (run 'agy' once to log in)" || warn "Antigravity CLI install failed"
+    else
+      agy update >/dev/null 2>&1 && note "Antigravity CLI $(agy --version 2>/dev/null | head -1)" || warn "agy update failed (offline?)"
+    fi
+  fi
 fi
 
 # ---------------------------------------------------------------- settings.json and agents
 log "settings.json and agents (claude/models.json)"
-python3 "$REPO/bin/render_config.py" || warn "render_config.py failed"
+if part_on agy; then
+  python3 "$REPO/bin/render_config.py" --agy || warn "render_config.py failed"
+else
+  python3 "$REPO/bin/render_config.py" || warn "render_config.py failed"
+fi
 # a skill or agent with broken frontmatter is ignored silently by Claude Code; say so here instead
 if command -v claude >/dev/null 2>&1; then
   # the skills are validated in the repo: the validator does not follow the symlinks in ~/.claude/skills
@@ -361,7 +395,7 @@ have() {  # found and runs (answers --version, -V or --help)
   done
   printf '  %-12s BROKEN (%s)\n' "$1" "$(command -v "$1")"
 }
-have claude; have tmux; have jq; have uv; have tectonic; have resvg; have node; have trash
+have claude; part_on agy && have agy; have tmux; have jq; have uv; have tectonic; have resvg; have node; have trash
 if [ "$OS" = "Darwin" ]; then
   [ -d "/Applications/Microsoft PowerPoint.app" ] && printf '  %-12s %s\n' powerpoint "/Applications/Microsoft PowerPoint.app" || printf '  %-12s MISSING\n' powerpoint
 else

@@ -1,0 +1,11 @@
+{
+  "entries": [
+    {
+      "path": "~/dotfiles/claude/skills",
+      "exclude": [
+        "autoresearch",
+        "self-compact"
+      ]
+    }
+  ]
+}
