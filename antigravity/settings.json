@@ -1,7 +1,7 @@
 {
   "model": "Gemini 4 Neon (High)",
-  "agentMode": "auto",
-  "enableTerminalSandbox": true,
+  "agentMode": "accept-edits",
+  "enableTerminalSandbox": false,
   "statusLine": {
     "type": "command",
     "command": "~/.gemini/antigravity-cli/statusline.sh",

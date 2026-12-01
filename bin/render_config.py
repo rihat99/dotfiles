@@ -149,13 +149,34 @@ def render_agents(models):
     print("    agents %s" % (("rendered: " + " ".join(changed)) if changed else "unchanged"))
 
 
+def claude_allow_to_agy(entries):
+    """Translate Claude Code permissions.allow entries to Antigravity syntax."""
+    out = []
+    for entry in entries:
+        m = re.fullmatch(r"Bash\((.+)\)", entry)
+        if m:
+            cmd = re.sub(r" \*$", "", m.group(1)).strip()
+            if cmd:
+                out.append("command(%s)" % cmd)
+            continue
+        m = re.fullmatch(r"WebFetch\(domain:(.+)\)", entry)
+        if m:
+            out.append("read_url(%s)" % m.group(1).strip())
+    return out
+
+
 def render_agy_settings():
-    """Merge antigravity/settings.json into ~/.gemini/antigravity-cli/settings.json.
+    """Merge antigravity/settings.json + claude/settings.json allowlist into ~/.gemini/antigravity-cli/settings.json.
 
     Preserves machine-local keys (such as trustedWorkspaces) and merges permissions
     per list so local "Always Allow" approvals stay intact.
     """
     repo = json.load(open(os.path.join(REPO, "antigravity", "settings.json")))
+    claude_repo = json.load(open(os.path.join(REPO, "claude", "settings.json")))
+    claude_allow = claude_allow_to_agy(claude_repo.get("permissions", {}).get("allow", []))
+    if claude_allow:
+        repo_perms_in = repo.setdefault("permissions", {})
+        repo_perms_in["allow"] = list(repo_perms_in.get("allow", [])) + claude_allow
     os.makedirs(AGY, exist_ok=True)
     dst = os.path.join(AGY, "settings.json")
     old = {}
