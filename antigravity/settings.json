@@ -10,6 +10,9 @@
     "stack_with_default": false
   },
   "permissions": {
+    "allow": [
+      "command(*)"
+    ],
     "deny": [
       "read_file(~/.ssh)",
       "read_file(~/.aws)",
