@@ -15,21 +15,21 @@ pass `model:` in the Agent call (it would override the pin).
   cornerstone work: real thinking, design, tricky code/math, anything that
   must execute and produce artifacts, final conclusions. **Default when
   unsure** — most real subtasks deserve it. **At most one at a time.**
-- `mars_top_opus` — Opus 5.5, xhigh, full tools: the same job, for every
+- `mars_top_opus` — Opus 5.6, xhigh, full tools: the same job, for every
   further concurrent top-tier worker (any number, see Parallelism).
-- `mars_aux` — Opus 5.5 (pre-frontier), xhigh, Write/Edit disallowed: the aux
+- `mars_aux` — Opus 5.6 (pre-frontier), xhigh, Write/Edit disallowed: the aux
   agent (next section).
 
 ## Aux model (config)
 
 ```
-aux_model: opus5.5-xhigh
+aux_model: opus5.6-xhigh
 ```
 
 The **aux agent** does what codex used to: read-only discovery and tracing,
 offload, and adversarial cross-checks. Values:
 
-- `opus5.5-xhigh` (default) — `mars_aux`. To change its model or effort edit
+- `opus5.6-xhigh` (default) — `mars_aux`. To change its model or effort edit
   `~/.claude/agents/mars_aux.md` (package: `agents/mars_aux.md`). Codex is
   **off**: never call `codex`.
 - `gpt-6-astra` — codex. Only when the user switches to it; see
